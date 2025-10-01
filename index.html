@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Green Toe Textiles — Web Survey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <h1 class="site-title">Green Toe Textiles — Web Survey</h1>
+      <p class="intro">We’re planning a new computer system. Please answer a few short questions — it takes under 3 minutes.</p>
+    </header>
+
+    <!-- survey form -->
+    <form id="surveyForm" autocomplete="on" novalidate>
+      <fieldset>
+        <legend>General usage</legend>
+        <label for="timeUsing">How long have you been using the current computer system?</label>
+        <select id="timeUsing" name="timeUsing" required>
+          <option value="">Select...</option>
+          <option value="lt1">Less than 1 year</option>
+          <option value="1-3">1–3 years</option>
+          <option value="3plus">More than 3 years</option>
+        </select>
+
+        <label>How often do you experience system failures or downtime?</label>
+        <div class="radio-row" role="radiogroup" aria-labelledby="downtimeLabel">
+          <label><input type="radio" name="downtime" value="daily" required> Daily</label>
+          <label><input type="radio" name="downtime" value="weekly"> Weekly</label>
+          <label><input type="radio" name="downtime" value="monthly"> Monthly</label>
+          <label><input type="radio" name="downtime" value="rarely"> Rarely</label>
+          <label><input type="radio" name="downtime" value="never"> Never</label>
+        </div>
+
+        <label for="whoRepairs">Who normally handles repairs or technical issues?</label>
+        <select id="whoRepairs" name="whoRepairs" required>
+          <option value="">Select...</option>
+          <option value="inhouse">In-house IT staff</option>
+          <option value="external">External technician/vendor</option>
+          <option value="self">I fix it myself</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="whoRepairsOther" class="visually-hidden" id="whoRepairsOtherLabel">Please specify other repairer</label>
+        <input type="text" id="whoRepairsOther" name="whoRepairsOther" placeholder="If Other, please specify" style="display:none; margin-top:.5rem;" />
+
+      </fieldset>
+
+      <fieldset>
+        <legend>Improvements & suggestions</legend>
+        <label>Have you ever suggested an improvement that was adopted?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="improvedYesNo" value="yes" required> Yes</label>
+          <label><input type="radio" name="improvedYesNo" value="no"> No</label>
+        </div>
+
+        <label for="adoptedDetail">If yes, describe the improvement and its benefit (optional)</label>
+        <textarea id="adoptedDetail" name="adoptedDetail" rows="3" placeholder="Describe briefly..."></textarea>
+
+        <label>Have you ever suggested an improvement that was NOT adopted?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="notAdoptedYesNo" value="yes" required> Yes</label>
+          <label><input type="radio" name="notAdoptedYesNo" value="no"> No</label>
+        </div>
+
+        <label for="notAdoptedDetail">If yes, what was it and why do you think it wasn’t used? (optional)</label>
+        <textarea id="notAdoptedDetail" name="notAdoptedDetail" rows="3" placeholder="Describe briefly..."></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Equipment & users</legend>
+        <label for="equipment">Which equipment do you regularly use?</label>
+        <select id="equipment" name="equipment" required>
+          <option value="">Select...</option>
+          <option value="computer">Computer only</option>
+          <option value="printer">Printer only</option>
+          <option value="both">Both</option>
+        </select>
+
+        <label for="numUsers">How many people at your branch regularly need to access the database?</label>
+        <input id="numUsers" name="numUsers" type="number" min="0" step="1" placeholder="Number of users" required>
+
+        <label>Is there anyone who does not use the system now but would like to?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="wouldLike" value="yes" required> Yes</label>
+          <label><input type="radio" name="wouldLike" value="no"> No</label>
+        </div>
+
+        <label for="extraComments">Other comments or special needs (optional)</label>
+        <textarea id="extraComments" name="extraComments" rows="3" placeholder="Anything else we should know..."></textarea>
+      </fieldset>
+
+      <div class="form-actions">
+        <button id="submitBtn" type="submit">Submit</button>
+
+        <button id="downloadBtn" type="button">Download response (CSV)</button>
+        <button id="clearBtn" type="button" class="secondary">Clear</button>
+      </div>
+
+      <p id="status" aria-live="polite" class="status"></p>
+    </form>
+
+    <footer>
+      <p class="small">Survey created for Lab 3 — Kuldip Sahota</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
